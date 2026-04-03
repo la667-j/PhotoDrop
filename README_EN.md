@@ -21,7 +21,7 @@ Open the app on your phone and tap "Start Server"
 ![Start Server](example/begin.jpg)
 
 ### 2. Connect PC
-Enter the address shown on your phone (e.g., `http://192.168.1.100:8080`) in your PC browser
+Enter the address shown on your phone (e.g., `http://192.168.2.254:8080`) in your PC browser
 
 ![Connect Device](example/connect.jpg)
 
