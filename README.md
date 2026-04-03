@@ -18,12 +18,12 @@
 ### 1. 启动服务器
 在手机上打开应用，点击"启动服务器"按钮
 
-![启动服务器](example/begin-CN.jpg)
+<img src="example/begin-CN.jpg" width="300" />
 
 ### 2. 连接电脑
 在电脑浏览器中输入手机上显示的地址（如 `http://192.168.2.254:8080`）
 
-![连接设备](example/connect-CN.jpg)
+<img src="example/connect-CN.jpg" width="300" />
 
 ### 3. 设置设备名称（可选）
 在电脑网页上点击 ⚙️ 设置按钮，自定义设备名称以便识别
@@ -31,17 +31,17 @@
 ### 4. 选择照片发送
 在手机上点击"选择照片发送"，选择要传输的照片，点击发送
 
-![选择照片](example/select-CN.jpg)
+<img src="example/select-CN.jpg" width="300" />
 
 ### 5. 接收完成
 电脑浏览器会自动下载照片到默认下载文件夹
 
-![发送成功](example/success-CN.jpg)
+<img src="example/success-CN.jpg" width="300" />
 
 ### 6. 电脑端接收
 电脑浏览器实时显示接收进度，完成后自动下载
 
-![电脑端接收](example/web-CN.jpg)
+<img src="example/web-CN.jpg" width="300" />
 
 ## 技术架构
 
