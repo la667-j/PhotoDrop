@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../data/models/websocket_message.dart';
 import '../../../data/services/websocket_service.dart';
 
 /// 语言 Cubit
 class LocaleCubit extends Cubit<Locale> {
   static const String _localeKey = 'app_locale';
   WebSocketService? _webSocketService;
+  StreamSubscription? _connectionSubscription;
 
   LocaleCubit() : super(const Locale('zh')) {
     _loadSavedLocale();
@@ -15,6 +19,22 @@ class LocaleCubit extends Cubit<Locale> {
   /// 设置 WebSocket 服务（用于发送语言变更消息）
   void setWebSocketService(WebSocketService service) {
     _webSocketService = service;
+
+    // 监听新连接，向新连接的客户端发送当前语言设置
+    _connectionSubscription?.cancel();
+    _connectionSubscription = service.connectionStream.listen((client) {
+      // 向新连接的客户端发送当前语言
+      service.sendToClient(
+        client,
+        WebSocketMessage.languageChanged(language: state.languageCode),
+      );
+    });
+  }
+
+  @override
+  Future<void> close() {
+    _connectionSubscription?.cancel();
+    return super.close();
   }
 
   /// 加载保存的语言设置

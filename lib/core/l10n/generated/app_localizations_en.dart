@@ -132,4 +132,40 @@ class AppLocalizationsEn implements AppLocalizations {
 
   @override
   String get localeName => 'en';
+
+  @override
+  String get device => 'Device';
+
+  @override
+  String get ready => 'Ready';
+
+  @override
+  String get startingServer => 'Starting server...';
+
+  @override
+  String get initializing => 'Initializing...';
+
+  @override
+  String get checkingNetwork => 'Checking network status';
+
+  @override
+  String get tapToStart => 'Tap to start server';
+
+  @override
+  String get startingService => 'Starting service...';
+
+  @override
+  String get waitingForBrowser => 'Waiting for browser connection...';
+
+  @override
+  String get pcConnected => 'PC connected';
+
+  @override
+  String get sendAnotherBatch => 'Send another batch';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get error => 'Error';
 }

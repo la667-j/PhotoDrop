@@ -116,13 +116,13 @@ class AppLocalizationsZh implements AppLocalizations {
   String get waitingForDevice => '等待设备连接...';
 
   @override
-  String secondsAgo(int count) => '${count}秒前';
+  String secondsAgo(int count) => '$count秒前';
 
   @override
-  String minutesAgo(int count) => '${count}分钟前';
+  String minutesAgo(int count) => '$count分钟前';
 
   @override
-  String hoursAgo(int count) => '${count}小时前';
+  String hoursAgo(int count) => '$count小时前';
 
   @override
   String get ipAddress => 'IP';
@@ -132,4 +132,40 @@ class AppLocalizationsZh implements AppLocalizations {
 
   @override
   String get localeName => 'zh';
+
+  @override
+  String get device => '设备';
+
+  @override
+  String get ready => '准备就绪';
+
+  @override
+  String get startingServer => '正在启动...';
+
+  @override
+  String get initializing => '正在初始化...';
+
+  @override
+  String get checkingNetwork => '正在检查网络状态';
+
+  @override
+  String get tapToStart => '点击启动服务器';
+
+  @override
+  String get startingService => '正在启动服务...';
+
+  @override
+  String get waitingForBrowser => '等待电脑端连接...';
+
+  @override
+  String get pcConnected => '电脑已连接';
+
+  @override
+  String get sendAnotherBatch => '再发一批';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get error => '出错了';
 }

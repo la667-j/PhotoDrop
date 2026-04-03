@@ -372,7 +372,7 @@ class TransferProgressView extends StatelessWidget {
               context.read<TransferBloc>().add(TransferStart(photos));
             },
             icon: const Icon(Icons.refresh),
-            label: const Text('再发一批'),
+            label: Text(l10n.sendAnotherBatch),
           ),
         ],
       );
@@ -397,7 +397,7 @@ class TransferProgressView extends StatelessWidget {
           const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('返回'),
+            child: Text(l10n.back),
           ),
         ],
       );

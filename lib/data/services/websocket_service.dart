@@ -39,7 +39,7 @@ class WebSocketClient {
 
     // 从 UserAgent 自动识别
     if (userAgent == null || userAgent!.isEmpty) {
-      return ipAddress != null ? '设备 ($ipAddress)' : '未知设备';
+      return ipAddress != null ? 'Device ($ipAddress)' : 'Unknown Device';
     }
     final ua = userAgent!.toLowerCase();
 
@@ -48,17 +48,17 @@ class WebSocketClient {
     if (ua.contains('windows nt 6.3')) return 'Windows 8.1';
     if (ua.contains('windows nt 6.2')) return 'Windows 8';
     if (ua.contains('windows nt 6.1')) return 'Windows 7';
-    if (ua.contains('macintosh') || ua.contains('mac os')) return 'Mac 电脑';
-    if (ua.contains('linux') && ua.contains('android')) return 'Android 设备';
-    if (ua.contains('linux')) return 'Linux 电脑';
+    if (ua.contains('macintosh') || ua.contains('mac os')) return 'Mac';
+    if (ua.contains('linux') && ua.contains('android')) return 'Android';
+    if (ua.contains('linux')) return 'Linux';
 
     // 浏览器检测
-    if (ua.contains('chrome') && !ua.contains('edg')) return 'Chrome 浏览器';
-    if (ua.contains('firefox')) return 'Firefox 浏览器';
-    if (ua.contains('safari') && !ua.contains('chrome')) return 'Safari 浏览器';
-    if (ua.contains('edg')) return 'Edge 浏览器';
+    if (ua.contains('chrome') && !ua.contains('edg')) return 'Chrome';
+    if (ua.contains('firefox')) return 'Firefox';
+    if (ua.contains('safari') && !ua.contains('chrome')) return 'Safari';
+    if (ua.contains('edg')) return 'Edge';
 
-    return ipAddress != null ? '设备 ($ipAddress)' : '浏览器';
+    return ipAddress != null ? 'Device ($ipAddress)' : 'Browser';
   }
 
   /// 获取显示信息

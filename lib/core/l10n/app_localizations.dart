@@ -63,6 +63,18 @@ abstract class AppLocalizations {
   String get close;
   String get unknownDevice;
   String get noDeviceConnected;
+  String get device;
+  String get ready;
+  String get startingServer;
+  String get initializing;
+  String get checkingNetwork;
+  String get tapToStart;
+  String get startingService;
+  String get waitingForBrowser;
+  String get pcConnected;
+  String get sendAnotherBatch;
+  String get back;
+  String get error;
   String secondsAgo(int count);
   String minutesAgo(int count);
   String hoursAgo(int count);

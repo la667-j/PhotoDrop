@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../core/l10n/app_localizations.dart';
 import '../blocs/connection/connection_bloc.dart' hide ConnState;
 import '../blocs/connection/connection_bloc.dart' as conn;
 
@@ -26,7 +27,7 @@ class ConnectionStatusCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _getStatusTitle(state),
+                      _getStatusTitle(context, state),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -34,7 +35,7 @@ class ConnectionStatusCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      _getStatusSubtitle(state),
+                      _getStatusSubtitle(context, state),
                       style: TextStyle(
                         fontSize: 13,
                         color: Colors.grey[700],
@@ -118,41 +119,43 @@ class ConnectionStatusCard extends StatelessWidget {
     }
   }
 
-  String _getStatusTitle(conn.ConnState state) {
+  String _getStatusTitle(BuildContext context, conn.ConnState state) {
+    final l10n = AppLocalizations.of(context)!;
     switch (state.status) {
       case ConnectionStatus.initial:
       case ConnectionStatus.initializing:
-        return '正在初始化...';
+        return l10n.initializing;
       case ConnectionStatus.ready:
-        return '准备就绪';
+        return l10n.ready;
       case ConnectionStatus.starting:
-        return '正在启动...';
+        return l10n.startingServer;
       case ConnectionStatus.waiting:
-        return '等待连接';
+        return l10n.waitingForDevice;
       case ConnectionStatus.connected:
-        return '已连接';
+        return l10n.connectedDevices;
       case ConnectionStatus.error:
-        return '出错了';
+        return l10n.transferFailed;
     }
   }
 
-  String _getStatusSubtitle(conn.ConnState state) {
+  String _getStatusSubtitle(BuildContext context, conn.ConnState state) {
+    final l10n = AppLocalizations.of(context)!;
     switch (state.status) {
       case ConnectionStatus.initial:
       case ConnectionStatus.initializing:
-        return '正在检查网络状态';
+        return l10n.checkingNetwork;
       case ConnectionStatus.ready:
         return state.ipAddress != null
-            ? 'IP: ${state.ipAddress}'
-            : '点击启动服务器';
+            ? '${l10n.ipAddress}: ${state.ipAddress}'
+            : l10n.tapToStart;
       case ConnectionStatus.starting:
-        return '正在启动服务';
+        return l10n.startingService;
       case ConnectionStatus.waiting:
-        return '等待电脑端连接';
+        return l10n.waitingForBrowser;
       case ConnectionStatus.connected:
-        return state.lastConnectedUserAgent ?? '电脑已连接';
+        return state.lastConnectedUserAgent ?? l10n.pcConnected;
       case ConnectionStatus.error:
-        return state.errorMessage ?? '发生错误';
+        return state.errorMessage ?? l10n.error;
     }
   }
 }

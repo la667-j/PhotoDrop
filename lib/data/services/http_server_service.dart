@@ -647,6 +647,133 @@ footer p {
     let currentBatch = null;
     let downloadQueue = [];
     let isDownloading = false;
+    let currentLanguage = 'zh';
+
+    // 多语言文本
+    const translations = {
+        zh: {
+            appTitle: 'PhotoDrop - 接收照片',
+            subtitle: '手机向电脑快速传输照片',
+            waitingTitle: '等待连接...',
+            waitingDesc: '请在手机上选择照片并发送',
+            connectedTitle: '已连接',
+            connectedDesc: '等待手机发送照片...',
+            transferringTitle: '正在接收...',
+            preparingDownload: '准备下载',
+            files: '个文件',
+            completedTitle: '传输完成!',
+            completedDesc: '所有文件已下载',
+            footerText: '保持此页面打开以接收照片',
+            settingsTitle: '设备设置',
+            deviceNameLabel: '设备名称：',
+            deviceNamePlaceholder: '输入设备名称',
+            cancelBtn: '取消',
+            saveBtn: '保存',
+            thisDevice: '本机: ',
+            preparing: '准备中...',
+            progressCount: '0/0',
+            percent: '0%',
+            speed: '-',
+            transferSpeed: '传输速度',
+            errorTitle: '出错了',
+            pcWindows: 'Windows 电脑',
+            pcMac: 'Mac 电脑',
+            pcLinux: 'Linux 电脑',
+            pcDefault: '电脑'
+        },
+        en: {
+            appTitle: 'PhotoDrop - Receive Photos',
+            subtitle: 'Fast photo transfer from phone to computer',
+            waitingTitle: 'Waiting for connection...',
+            waitingDesc: 'Please select photos on your phone and send',
+            connectedTitle: 'Connected',
+            connectedDesc: 'Waiting for photos from phone...',
+            transferringTitle: 'Receiving...',
+            preparingDownload: 'Preparing to download',
+            files: ' files',
+            completedTitle: 'Transfer Complete!',
+            completedDesc: 'All files downloaded',
+            footerText: 'Keep this page open to receive photos',
+            settingsTitle: 'Device Settings',
+            deviceNameLabel: 'Device Name:',
+            deviceNamePlaceholder: 'Enter device name',
+            cancelBtn: 'Cancel',
+            saveBtn: 'Save',
+            thisDevice: 'This device: ',
+            preparing: 'Preparing...',
+            progressCount: '0/0',
+            percent: '0%',
+            speed: '-',
+            transferSpeed: 'Transfer speed',
+            errorTitle: 'Error',
+            pcWindows: 'Windows PC',
+            pcMac: 'Mac PC',
+            pcLinux: 'Linux PC',
+            pcDefault: 'Computer'
+        }
+    };
+
+    // 获取当前语言的文本
+    function t(key) {
+        return translations[currentLanguage][key] || translations['zh'][key] || key;
+    }
+
+    // 更新页面语言
+    function updateLanguage(lang) {
+        if (lang !== 'zh' && lang !== 'en') return;
+        currentLanguage = lang;
+
+        // 更新页面标题
+        document.title = t('appTitle');
+
+        // 更新副标题
+        const subtitle = document.querySelector('.subtitle');
+        if (subtitle) subtitle.textContent = t('subtitle');
+
+        // 更新页脚
+        const footer = document.querySelector('footer p');
+        if (footer) footer.textContent = t('footerText');
+
+        // 更新设置对话框
+        const settingsTitle = document.querySelector('.modal-content h3');
+        if (settingsTitle) settingsTitle.textContent = t('settingsTitle');
+
+        const deviceNameLabel = document.querySelector('.modal-content label');
+        if (deviceNameLabel) deviceNameLabel.textContent = t('deviceNameLabel');
+
+        const deviceNameInput = document.getElementById('device-name-input');
+        if (deviceNameInput) deviceNameInput.placeholder = t('deviceNamePlaceholder');
+
+        const cancelBtn = document.getElementById('cancel-btn');
+        if (cancelBtn) cancelBtn.textContent = t('cancelBtn');
+
+        const saveBtn = document.getElementById('save-btn');
+        if (saveBtn) saveBtn.textContent = t('saveBtn');
+
+        // 更新当前状态显示
+        updateStatusText();
+
+        // 更新设备名称显示
+        updateDeviceNameDisplay();
+    }
+
+    // 根据当前状态更新文本
+    function updateStatusText() {
+        const statusCard = document.getElementById('status-card');
+        const statusTitle = document.getElementById('status-title');
+        const statusDesc = document.getElementById('status-desc');
+
+        if (statusCard.classList.contains('waiting')) {
+            statusTitle.textContent = t('waitingTitle');
+            statusDesc.textContent = t('waitingDesc');
+        } else if (statusCard.classList.contains('connected')) {
+            statusTitle.textContent = t('connectedTitle');
+            statusDesc.textContent = t('connectedDesc');
+        } else if (statusCard.classList.contains('completed')) {
+            statusTitle.textContent = t('completedTitle');
+            statusDesc.textContent = t('completedDesc');
+        }
+    }
 
     // DOM 元素
     const statusCard = document.getElementById('status-card');
@@ -674,17 +801,17 @@ footer p {
 
         // 根据 UserAgent 自动生成
         const ua = navigator.userAgent.toLowerCase();
-        if (ua.includes('windows')) return 'Windows 电脑';
-        if (ua.includes('macintosh') || ua.includes('mac os')) return 'Mac 电脑';
-        if (ua.includes('linux')) return 'Linux 电脑';
-        return '电脑';
+        if (ua.includes('windows')) return t('pcWindows');
+        if (ua.includes('macintosh') || ua.includes('mac os')) return t('pcMac');
+        if (ua.includes('linux')) return t('pcLinux');
+        return t('pcDefault');
     }
 
     // 更新设备名称显示
     function updateDeviceNameDisplay() {
         const name = getDeviceName();
         if (deviceNameDisplay) {
-            deviceNameDisplay.textContent = '本机: ' + name;
+            deviceNameDisplay.textContent = t('thisDevice') + name;
         }
     }
 
@@ -750,7 +877,7 @@ footer p {
 
         ws.onopen = function() {
             console.log('WebSocket 已连接');
-            updateStatus('connected', '已连接', '等待手机发送照片...');
+            updateStatus('connected', t('connectedTitle'), t('connectedDesc'));
             updateDeviceNameDisplay();
 
             // 发送设备信息
@@ -771,7 +898,7 @@ footer p {
 
         ws.onclose = function() {
             console.log('WebSocket 已断开');
-            updateStatus('waiting', '等待连接...', '请刷新页面重新连接');
+            updateStatus('waiting', t('waitingTitle'), '请刷新页面重新连接');
 
             // 自动重连
             reconnectTimer = setTimeout(connect, 3000);
@@ -804,7 +931,15 @@ footer p {
             case 'error':
                 handleError(message.data);
                 break;
+            case 'language_changed':
+                handleLanguageChanged(message.data);
+                break;
         }
+    }
+
+    function handleLanguageChanged(data) {
+        console.log('语言切换:', data.language);
+        updateLanguage(data.language);
     }
 
     async function handleTransferReady(data) {
@@ -815,7 +950,7 @@ footer p {
             url: `/download/\${data.batchId}/\${data.fileIds ? data.fileIds[index] : index}`
         }));
 
-        updateStatus('transferring', '正在接收...', `准备下载 \${data.count} 个文件`);
+        updateStatus('transferring', t('transferringTitle'), t('preparingDownload') + ' ' + data.count + t('files'));
         progressSection.classList.remove('hidden');
         progressCount.textContent = `0/\${data.count}`;
 
@@ -874,23 +1009,23 @@ footer p {
         progressFill.style.width = percent + '%';
         progressPercent.textContent = Math.round(percent) + '%';
         transferSpeed.textContent = data.speed || '-';
-        currentFile.textContent = data.currentFile || '传输中...';
+        currentFile.textContent = data.currentFile || t('preparing');
         progressCount.textContent = `\${data.currentIndex}/\${data.total}`;
     }
 
     function handleComplete(data) {
-        updateStatus('completed', '传输完成!', '所有文件已下载');
+        updateStatus('completed', t('completedTitle'), t('completedDesc'));
         progressFill.style.width = '100%';
         progressPercent.textContent = '100%';
 
         setTimeout(() => {
             progressSection.classList.add('hidden');
-            updateStatus('connected', '已连接', '等待手机发送照片...');
+            updateStatus('connected', t('connectedTitle'), t('connectedDesc'));
         }, 3000);
     }
 
     function handleError(data) {
-        updateStatus('waiting', '出错了', data.message || '连接发生错误');
+        updateStatus('waiting', t('errorTitle'), data.message || '连接发生错误');
         console.error('错误:', data);
     }
 

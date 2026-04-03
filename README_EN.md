@@ -18,8 +18,12 @@ Transfer photos from phone to PC quickly. No software installation required on P
 ### 1. Start Server
 Open the app on your phone and tap "Start Server"
 
+![Start Server](example/begin.jpg)
+
 ### 2. Connect PC
 Enter the address shown on your phone (e.g., `http://192.168.1.100:8080`) in your PC browser
+
+![Connect Device](example/connect.jpg)
 
 ### 3. Set Device Name (Optional)
 Click the ⚙️ settings button on the PC webpage to customize the device name for easy identification
@@ -27,8 +31,17 @@ Click the ⚙️ settings button on the PC webpage to customize the device name 
 ### 4. Select Photos
 Tap "Select Photos" on your phone, choose the photos to transfer, and tap send
 
+![Select Photos](example/select.jpg)
+
 ### 5. Receive Complete
 The PC browser will automatically download photos to the default downloads folder
+
+![Send Success](example/success.jpg)
+
+### 6. PC Web Interface
+The PC browser shows real-time progress and auto-downloads when complete
+
+![Web Interface](example/web.jpg)
 
 ## Tech Stack
 
